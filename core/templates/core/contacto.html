@@ -1,0 +1,24 @@
+{% extends "core/base.html" %}
+{% block title %}Contacto{% endblock %}
+{% block content %}
+<h1>Contacto</h1>
+{% if enviado %}
+  <div class="alert alert-success">¡Tu mensaje fue enviado!</div>
+{% endif %}
+<form method="post">
+  {% csrf_token %}
+  <div class="mb-3">
+      <label>Nombre</label>
+      <input type="text" name="nombre" class="form-control" required>
+  </div>
+  <div class="mb-3">
+      <label>Email</label>
+      <input type="email" name="email" class="form-control" required>
+  </div>
+  <div class="mb-3">
+      <label>Mensaje</label>
+      <textarea name="mensaje" class="form-control" rows="4" required></textarea>
+  </div>
+  <button type="submit" class="btn btn-primary">Enviar</button>
+</form>
+{% endblock %}
